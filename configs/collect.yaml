@@ -1,0 +1,16 @@
+# Overrides for src/discovery/collect_repos.py (merged on top of configs/config.yaml).
+# Every value here is a WORKING HYPOTHESIS: freeze the final values in research-log.md before `search`.
+collect:
+  star_bands: [[20, 100], [101, 500], [501, 3000], [3001, 200000]]
+  per_query_max: 100        # results fetched per (language, topic, star band) query
+  min_candidates: 5         # min non-test/non-vendored crypto usages for a repo to count as relevant
+  overshoot: 1.5            # verify target_repos x overshoot, then select down to target_repos
+  language_share: {Python: 0.5, Java: 0.5}
+  max_library_share: 0.15   # cap for crypto-LIBRARY repos (avoid a corpus made of libraries only)
+  domains:
+    web:     {share: 0.25, topics: [django, flask, fastapi, spring-boot, spring, web-application]}
+    tools:   {share: 0.25, topics: [cli, devops, automation, ssh, vpn, password-manager, pentest]}
+    fintech: {share: 0.15, topics: [fintech, payments, banking, blockchain, trading]}
+    iot:     {share: 0.15, topics: [iot, mqtt, embedded, raspberry-pi, home-automation]}
+    library: {share: 0.15, topics: [cryptography, encryption, jwt, oauth, tls]}
+    other:   {share: 0.05, topics: [security, authentication]}
